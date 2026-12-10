@@ -1,0 +1,28 @@
+// زر رسالة الترحيب
+const welcomeBtn = document.getElementById('welcomeBtn');
+const welcomeMsg = document.getElementById('welcomeMsg');
+let counter = 0;
+
+welcomeBtn.addEventListener('click', () => {
+    counter++;
+    const messages = [
+        'مرحبًا بكَ في عالم البرمجة!',
+        'نتمنى لك قضاء وقت لطيف وممتنة لاقتنائك هذا المشروع البسيط',
+        '🎨 CSS حيث الفن ولمسات الجمال'
+    ];
+    welcomeMsg.textContent = messages[counter % messages.length];
+    welcomeMsg.classList.add('show');
+});
+
+// ---- زر تغيير الوضع ما بين (ليلي / نهاري) ----
+const themeBtn = document.getElementById('themeBtn');
+
+themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+
+    if (document.body.classList.contains('dark-mode')) {
+        themeBtn.textContent = '☀️ الوضع النهاري';
+    } else {
+        themeBtn.textContent = '🌙 الوضع الليلي';
+    }
+});
